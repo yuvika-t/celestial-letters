@@ -1,0 +1,686 @@
+/* ══════════════════════════════════════════════════
+   CELESTIAL LETTERS v2 — style.css
+   Award-winning cinematic space experience
+   Deep · Emotional · Luxurious · Infinite
+   ══════════════════════════════════════════════════ */
+
+/* ── 1. Design Tokens ─────────────────────────── */
+:root {
+  /* Space palette */
+  --void:          #01010a;
+  --deep-navy:     #050818;
+  --midnight:      #070c20;
+  --nebula-indigo: #0e1040;
+  --nebula-purple: #1a0535;
+  --nebula-blue:   #061640;
+
+  /* Star colours */
+  --star-white:    #f8f4ff;
+  --star-warm:     #ffe8c0;
+  --star-blue:     #c8deff;
+  --star-gold:     #ffd87a;
+
+  /* Gold accent system */
+  --gold-dim:      #7a5a1a;
+  --gold:          #c9a84c;
+  --gold-bright:   #f0c84a;
+  --gold-pale:     #ffe9a8;
+  --gold-glow:     rgba(201,168,76,0.28);
+
+  /* Silver/text */
+  --silver-dim:    #5a6888;
+  --silver:        #a8b8d4;
+  --silver-bright: #d8e4f8;
+  --warm-white:    #f2eeff;
+
+  /* Typography */
+  --font-display: 'Cinzel', 'Trajan Pro', serif;
+  --font-body:    'Cormorant Garamond', Georgia, serif;
+  --font-ui:      'Raleway', sans-serif;
+
+  /* Easing */
+  --expo:  cubic-bezier(0.16, 1, 0.3, 1);
+  --smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── 2. Reset ─────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: var(--void);
+  color: var(--warm-white);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  cursor: default;
+}
+
+/* ── 3. Background Base ───────────────────────── */
+#bg-base {
+  position: fixed; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 140% 90% at 50% 0%,   #0a1230 0%, transparent 55%),
+    radial-gradient(ellipse 100% 60% at 80% 100%,  #120820 0%, transparent 50%),
+    radial-gradient(ellipse 80%  50% at 20% 80%,   #08103a 0%, transparent 50%),
+    linear-gradient(170deg, #070c20 0%, #01010a 40%, #07040f 70%, #030818 100%);
+}
+
+/* ── 4. Nebula Clouds ─────────────────────────── */
+#nebula-layer {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.nebula {
+  position: absolute; border-radius: 50%;
+  filter: blur(70px);
+  animation: nebula-drift 20s ease-in-out infinite alternate;
+}
+
+.n1 {
+  width: 70vw; height: 55vw;
+  top: -20vw; left: -15vw;
+  background: radial-gradient(ellipse, rgba(45,15,100,0.35) 0%, rgba(20,5,80,0.12) 50%, transparent 75%);
+  animation-duration: 22s; animation-delay: 0s;
+}
+.n2 {
+  width: 60vw; height: 50vw;
+  bottom: -10vw; right: -10vw;
+  background: radial-gradient(ellipse, rgba(5,30,100,0.3) 0%, rgba(5,20,80,0.1) 50%, transparent 75%);
+  animation-duration: 28s; animation-delay: -8s;
+}
+.n3 {
+  width: 40vw; height: 40vw;
+  top: 25%; left: 55%;
+  background: radial-gradient(ellipse, rgba(80,10,60,0.22) 0%, transparent 70%);
+  animation-duration: 18s; animation-delay: -4s;
+}
+.n4 {
+  width: 50vw; height: 35vw;
+  top: 50%; left: 15%;
+  background: radial-gradient(ellipse, rgba(15,8,60,0.25) 0%, transparent 70%);
+  animation-duration: 32s; animation-delay: -14s;
+}
+.n5 {
+  width: 30vw; height: 30vw;
+  bottom: 10%; left: 40%;
+  background: radial-gradient(ellipse, rgba(60,20,100,0.18) 0%, transparent 70%);
+  animation-duration: 25s; animation-delay: -20s;
+}
+
+@keyframes nebula-drift {
+  0%   { transform: translate(0,0)   scale(1);    opacity: 0.7; }
+  33%  { transform: translate(2%,1%) scale(1.04); opacity: 0.9; }
+  66%  { transform: translate(-1%,2%) scale(0.97); opacity: 0.75; }
+  100% { transform: translate(1%,-1%) scale(1.06); opacity: 1; }
+}
+
+/* ── 5. Galaxy Fog ────────────────────────────── */
+#galaxy-fog {
+  position: fixed; inset: 0; z-index: 2; pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 30% at 50% 50%, rgba(255,255,255,0.013) 0%, transparent 100%),
+    radial-gradient(ellipse 40% 20% at 30% 70%, rgba(150,120,255,0.018) 0%, transparent 100%);
+  animation: fog-pulse 15s ease-in-out infinite alternate;
+}
+
+@keyframes fog-pulse {
+  from { opacity: 0.6; }
+  to   { opacity: 1; }
+}
+
+/* ── 6. Starfield Canvases ────────────────────── */
+#sf-far, #sf-mid, #sf-near, #sf-shoot {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  pointer-events: none;
+}
+#sf-far   { z-index: 3; }
+#sf-mid   { z-index: 4; }
+#sf-near  { z-index: 5; }
+#sf-shoot { z-index: 6; }
+
+/* ── 7. Constellation SVG ─────────────────────── */
+#constellation-svg {
+  position: fixed; inset: 0;
+  width: 100%; height: 100%;
+  z-index: 7; pointer-events: none;
+  overflow: visible;
+}
+
+.const-line {
+  stroke: rgba(150,170,255,0.12);
+  stroke-width: 0.7;
+  stroke-dasharray: 4 6;
+  stroke-linecap: round;
+  animation: const-fade-in 3s ease both, const-shimmer 8s ease-in-out infinite alternate;
+}
+
+@keyframes const-fade-in {
+  from { opacity: 0; stroke-dashoffset: 40; }
+  to   { opacity: 1; stroke-dashoffset: 0; }
+}
+@keyframes const-shimmer {
+  from { stroke: rgba(140,160,255,0.08); }
+  to   { stroke: rgba(180,200,255,0.18); }
+}
+
+/* ── 8. Parallax World ────────────────────────── */
+#parallax-world {
+  position: fixed; inset: 0;
+  z-index: 8;
+  will-change: transform;
+  transition: transform 0.1s linear;
+}
+
+/* ── 9. Floating Motes ────────────────────────── */
+#mote-layer { position: absolute; inset: 0; pointer-events: none; }
+
+.mote {
+  position: absolute; border-radius: 50%;
+  background: radial-gradient(circle, rgba(210,220,255,0.6) 0%, transparent 70%);
+  animation: mote-rise linear infinite;
+  pointer-events: none;
+}
+@keyframes mote-rise {
+  0%   { transform: translateY(0) translateX(0);   opacity: 0; }
+  8%   { opacity: 1; }
+  92%  { opacity: 0.5; }
+  100% { transform: translateY(-100vh) translateX(20px); opacity: 0; }
+}
+
+/* ── 10. Memory Star Buttons ──────────────────── */
+#star-layer { position: absolute; inset: 0; }
+
+.memory-star {
+  position: absolute;
+  background: none; border: none;
+  padding: 18px; /* large hit area */
+  cursor: pointer;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  outline: none;
+  user-select: none; -webkit-user-select: none;
+  /* Stagger entrance */
+  opacity: 0;
+  animation: star-entrance 1s var(--expo) both;
+}
+
+@keyframes star-entrance {
+  from { opacity: 0; transform: scale(0.3); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Outer glow ring — appears on hover */
+.memory-star::before {
+  content: '';
+  position: absolute; inset: -4px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,240,200,0.18) 0%, transparent 65%);
+  opacity: 0; transform: scale(0.5);
+  transition: opacity 0.5s ease, transform 0.5s var(--expo);
+  pointer-events: none;
+}
+.memory-star:hover::before,
+.memory-star:focus-visible::before {
+  opacity: 1; transform: scale(1);
+}
+
+/* Inner glow halo */
+.memory-star::after {
+  content: '';
+  position: absolute; inset: 2px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,220,150,0.12) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.memory-star:hover::after { opacity: 1; }
+
+/* The star dot itself */
+.star-dot {
+  display: block; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffffff 0%, #ffe8c0 45%, rgba(255,200,100,0.25) 100%);
+  box-shadow:
+    0 0 3px 1px rgba(255,255,255,0.95),
+    0 0 8px 2px rgba(255,230,170,0.6),
+    0 0 18px 4px rgba(200,160,80,0.25);
+  transition:
+    box-shadow 0.35s ease,
+    transform  0.35s var(--expo);
+  position: relative; z-index: 1;
+  flex-shrink: 0;
+}
+
+/* Hover: star blooms */
+.memory-star:hover .star-dot,
+.memory-star:focus-visible .star-dot {
+  box-shadow:
+    0 0 5px 2px rgba(255,255,255,1),
+    0 0 16px 5px rgba(255,220,150,0.9),
+    0 0 35px 10px rgba(201,168,76,0.55),
+    0 0 60px 20px rgba(180,140,60,0.25);
+  transform: scale(1.5);
+}
+
+/* Visited stars: golden tint */
+.memory-star.visited .star-dot {
+  background: radial-gradient(circle at 35% 30%, #fff8e0 0%, var(--gold) 55%, rgba(160,100,10,0.2) 100%);
+  box-shadow:
+    0 0 4px 2px rgba(240,190,70,0.9),
+    0 0 12px 4px rgba(201,168,76,0.5),
+    0 0 25px 8px rgba(160,120,40,0.2);
+}
+
+/* Twinkle animation */
+.memory-star.twinkle .star-dot {
+  animation: star-twinkle var(--tw-dur, 2.5s) ease-in-out infinite alternate;
+}
+@keyframes star-twinkle {
+  0%   { opacity: 0.55; transform: scale(0.82); filter: brightness(0.8); }
+  40%  { opacity: 0.9;  transform: scale(1.0);  filter: brightness(1.1); }
+  70%  { opacity: 0.75; transform: scale(0.9);  filter: brightness(0.9); }
+  100% { opacity: 1.0;  transform: scale(1.05); filter: brightness(1.2); }
+}
+
+/* Cluster satellite dots */
+.cluster-sat {
+  position: absolute; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(200,210,255,0.3) 100%);
+  box-shadow: 0 0 3px rgba(255,255,255,0.7), 0 0 6px rgba(180,180,255,0.3);
+  pointer-events: none;
+}
+
+/* Hover particle burst ring */
+.star-burst {
+  position: absolute; inset: 0; border-radius: 50%;
+  border: 1px solid rgba(255,220,150,0);
+  transform: scale(1);
+  transition: none;
+  pointer-events: none;
+}
+.memory-star:hover .star-burst {
+  animation: burst-ring 0.5s ease-out both;
+}
+@keyframes burst-ring {
+  0%   { transform: scale(1);   border-color: rgba(255,220,150,0.6); }
+  100% { transform: scale(2.8); border-color: rgba(255,220,150,0); }
+}
+
+/* ── 11. Hero ─────────────────────────────────── */
+#hero {
+  position: fixed; inset: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: center;
+  pointer-events: none;
+  transition: opacity 2s var(--smooth);
+}
+#hero.faded { opacity: 0; }
+
+.hero-inner {
+  text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 1.1rem;
+  animation: hero-rise 2.6s var(--expo) both;
+}
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(32px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-eyebrow-row {
+  display: flex; align-items: center; gap: 1rem;
+  animation: fade-stagger 3s ease both;
+}
+.hero-rule {
+  display: block; width: 40px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+  opacity: 0.6;
+}
+.hero-eyebrow-row .hero-rule:last-child {
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+.hero-eyebrow {
+  font-family: var(--font-ui);
+  font-weight: 200; font-size: clamp(0.65rem,1.8vw,0.8rem);
+  letter-spacing: 0.5em; text-transform: uppercase;
+  color: var(--gold); opacity: 0.85;
+}
+
+.hero-title {
+  display: flex; flex-direction: column; align-items: center; gap: 0.1em;
+  line-height: 1.0;
+}
+.ht-celestial {
+  font-family: var(--font-display);
+  font-weight: 300; font-size: clamp(3.2rem,10vw,8rem);
+  letter-spacing: 0.08em; color: var(--warm-white);
+  text-shadow:
+    0 0 40px rgba(201,168,76,0.2),
+    0 0 80px rgba(80,40,160,0.15),
+    0 0 160px rgba(40,20,100,0.1);
+  animation: fade-stagger 3.2s ease both;
+}
+.ht-letters {
+  font-family: var(--font-body);
+  font-style: italic; font-weight: 300;
+  font-size: clamp(2.4rem,7vw,5.5rem);
+  letter-spacing: 0.12em; color: var(--gold-bright);
+  text-shadow:
+    0 0 30px rgba(240,200,70,0.5),
+    0 0 70px rgba(201,168,76,0.3),
+    0 0 120px rgba(160,120,40,0.2);
+  animation: fade-stagger 3.5s ease both;
+}
+
+.hero-sub {
+  font-family: var(--font-body);
+  font-style: italic; font-weight: 300;
+  font-size: clamp(1rem,2.5vw,1.35rem);
+  color: var(--silver); line-height: 1.8;
+  animation: fade-stagger 3.9s ease both;
+}
+
+.hero-cta {
+  font-family: var(--font-ui); font-weight: 200;
+  font-size: clamp(0.6rem,1.5vw,0.72rem);
+  letter-spacing: 0.55em; text-transform: uppercase;
+  color: var(--silver-dim);
+  animation: fade-stagger 4.4s ease both, cta-pulse 3s ease-in-out 5s infinite alternate;
+  display: flex; align-items: center; gap: 0.8em;
+}
+.cta-gem { color: var(--gold); font-size: 0.65em; opacity: 0.7; }
+
+@keyframes fade-stagger {
+  0%, 45% { opacity: 0; }
+  100%     { opacity: 1; }
+}
+@keyframes cta-pulse {
+  from { opacity: 0.4; }
+  to   { opacity: 0.85; }
+}
+
+/* ── 12. Final Golden Star ────────────────────── */
+.final-star {
+  position: fixed; top: 50%; left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  z-index: 25; background: none; border: none;
+  cursor: pointer; outline: none;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 1rem; width: 180px; height: 180px;
+  opacity: 0;
+  transition: transform 2.2s var(--expo), opacity 2.2s ease;
+}
+.final-star.revealed {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Rotating ray ring */
+.fs-ray-ring {
+  position: absolute; width: 140px; height: 140px;
+  border-radius: 50%; pointer-events: none;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg, rgba(240,200,70,0.08) 10deg, transparent 20deg,
+    transparent 45deg, rgba(240,200,70,0.1) 55deg, transparent 65deg,
+    transparent 90deg, rgba(240,200,70,0.07) 100deg, transparent 110deg,
+    transparent 135deg, rgba(240,200,70,0.09) 145deg, transparent 155deg,
+    transparent 180deg, rgba(240,200,70,0.08) 190deg, transparent 200deg,
+    transparent 225deg, rgba(240,200,70,0.1) 235deg, transparent 245deg,
+    transparent 270deg, rgba(240,200,70,0.07) 280deg, transparent 290deg,
+    transparent 315deg, rgba(240,200,70,0.09) 325deg, transparent 335deg,
+    transparent 360deg
+  );
+  animation: ray-spin 12s linear infinite;
+}
+@keyframes ray-spin { to { transform: rotate(360deg); } }
+
+/* Outer soft corona */
+.fs-outer-corona {
+  position: absolute; width: 120px; height: 120px;
+  border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(240,200,70,0.22) 0%, rgba(201,168,76,0.08) 50%, transparent 75%);
+  animation: corona-pulse 2.5s ease-in-out infinite alternate;
+}
+@keyframes corona-pulse {
+  from { transform: scale(0.88); opacity: 0.7; }
+  to   { transform: scale(1.12); opacity: 1; }
+}
+
+/* Inner halo ring */
+.fs-inner-halo {
+  position: absolute; width: 76px; height: 76px;
+  border-radius: 50%; pointer-events: none;
+  border: 1px solid rgba(240,200,70,0.35);
+  box-shadow:
+    inset 0 0 20px rgba(240,200,70,0.15),
+    0 0 30px rgba(240,200,70,0.2);
+  animation: halo-pulse 2s ease-in-out infinite alternate;
+}
+@keyframes halo-pulse {
+  from { opacity: 0.6; transform: scale(0.95); }
+  to   { opacity: 1;   transform: scale(1.05); }
+}
+
+/* Star icon */
+.fs-core {
+  position: relative; z-index: 2; width: 52px; height: 52px;
+  filter: drop-shadow(0 0 8px rgba(240,200,70,0.9))
+          drop-shadow(0 0 20px rgba(201,168,76,0.6))
+          drop-shadow(0 0 40px rgba(160,120,40,0.4));
+  animation: fs-float 3s ease-in-out infinite alternate,
+             fs-glow  2s ease-in-out infinite alternate;
+  transition: filter 0.3s ease, transform 0.3s var(--expo);
+}
+.final-star:hover .fs-core {
+  filter: drop-shadow(0 0 14px rgba(255,240,100,1))
+          drop-shadow(0 0 30px rgba(240,200,70,0.8))
+          drop-shadow(0 0 60px rgba(201,168,76,0.5));
+  transform: scale(1.15);
+}
+
+@keyframes fs-float {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-6px); }
+}
+@keyframes fs-glow {
+  from { filter: drop-shadow(0 0 6px rgba(240,200,70,0.8)) drop-shadow(0 0 18px rgba(201,168,76,0.5)) drop-shadow(0 0 35px rgba(160,120,40,0.35)); }
+  to   { filter: drop-shadow(0 0 12px rgba(255,240,100,1)) drop-shadow(0 0 30px rgba(240,200,70,0.7)) drop-shadow(0 0 60px rgba(201,168,76,0.45)); }
+}
+
+/* Label below final star */
+.fs-label {
+  position: relative; z-index: 2;
+  font-family: var(--font-ui); font-weight: 200;
+  font-size: 0.6rem; letter-spacing: 0.4em; text-transform: uppercase;
+  color: var(--gold); opacity: 0.75;
+  white-space: nowrap;
+  animation: cta-pulse 2.5s ease-in-out infinite alternate;
+}
+
+/* ── 13. Modal Overlay ────────────────────────── */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: center;
+  padding: 1.5rem;
+  background: rgba(1,1,12,0.72);
+  backdrop-filter: blur(10px) saturate(0.8);
+  -webkit-backdrop-filter: blur(10px) saturate(0.8);
+}
+.modal-overlay:not(.closing) { animation: overlay-in 0.4s ease both; }
+.modal-overlay.closing       { animation: overlay-out 0.35s ease both; }
+
+@keyframes overlay-in  { from { opacity:0; } to { opacity:1; } }
+@keyframes overlay-out { from { opacity:1; } to { opacity:0; } }
+
+/* Floating particles inside modal overlay */
+.modal-particles {
+  position: absolute; inset: 0; pointer-events: none;
+  overflow: hidden;
+}
+.mp {
+  position: absolute; border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,168,76,0.7) 0%, transparent 70%);
+  animation: mp-float linear infinite;
+  opacity: 0;
+}
+@keyframes mp-float {
+  0%   { opacity:0;   transform: translateY(0) scale(1); }
+  10%  { opacity: 0.8; }
+  90%  { opacity: 0.3; }
+  100% { opacity:0;   transform: translateY(-200px) scale(0.4); }
+}
+
+/* ── 14. Modal Card ───────────────────────────── */
+.modal-card {
+  position: relative; width: 100%; max-width: 500px;
+  padding: 2.8rem 2.6rem 2.4rem;
+  text-align: center;
+
+  /* Rich glassmorphism */
+  background:
+    linear-gradient(160deg,
+      rgba(12,8,30,0.97) 0%,
+      rgba(6,12,40,0.95) 50%,
+      rgba(10,5,28,0.97) 100%);
+  backdrop-filter: blur(28px) saturate(1.2);
+  -webkit-backdrop-filter: blur(28px) saturate(1.2);
+
+  /* Multi-layer gold border glow */
+  border: 1px solid rgba(201,168,76,0.35);
+  border-radius: 3px;
+  box-shadow:
+    0 0 0 1px rgba(201,168,76,0.08),
+    0 0 30px rgba(201,168,76,0.14),
+    0 0 80px rgba(201,168,76,0.08),
+    0 0 0 40px rgba(60,20,120,0.05),
+    inset 0 1px 0 rgba(255,255,255,0.06),
+    inset 0 -1px 0 rgba(0,0,0,0.4),
+    0 40px 100px rgba(0,0,0,0.9),
+    0 8px 24px rgba(0,0,0,0.7);
+}
+.modal-card:not(.closing) { animation: card-in  0.55s var(--expo) both; }
+.modal-card.closing       { animation: card-out 0.35s var(--smooth) both; }
+
+@keyframes card-in {
+  from { opacity:0; transform: scale(0.86) translateY(24px); }
+  to   { opacity:1; transform: scale(1)    translateY(0); }
+}
+@keyframes card-out {
+  from { opacity:1; transform: scale(1)    translateY(0); }
+  to   { opacity:0; transform: scale(0.93) translateY(10px); }
+}
+
+/* Corner filigree accents */
+.corner-tl, .corner-tr, .corner-bl, .corner-br {
+  position: absolute; width: 18px; height: 18px;
+  pointer-events: none;
+}
+.corner-tl { top:  10px; left:  10px; border-top:  1px solid rgba(201,168,76,0.5); border-left:  1px solid rgba(201,168,76,0.5); }
+.corner-tr { top:  10px; right: 10px; border-top:  1px solid rgba(201,168,76,0.5); border-right: 1px solid rgba(201,168,76,0.5); }
+.corner-bl { bottom:10px; left: 10px; border-bottom:1px solid rgba(201,168,76,0.5); border-left:  1px solid rgba(201,168,76,0.5); }
+.corner-br { bottom:10px; right:10px; border-bottom:1px solid rgba(201,168,76,0.5); border-right: 1px solid rgba(201,168,76,0.5); }
+
+/* Ornamental header */
+.modal-ornament { margin-bottom: 1.4rem; display: flex; justify-content: center; }
+
+.modal-era {
+  font-family: var(--font-ui); font-weight: 200;
+  font-size: 0.62rem; letter-spacing: 0.55em; text-transform: uppercase;
+  color: var(--gold); opacity: 0.8; margin-bottom: 0.55rem;
+}
+
+.modal-title {
+  font-family: var(--font-display); font-weight: 300;
+  font-size: clamp(1.7rem,5vw,2.4rem); line-height: 1.15;
+  color: var(--warm-white); letter-spacing: 0.04em; margin-bottom: 1.3rem;
+  text-shadow: 0 0 40px rgba(201,168,76,0.15);
+}
+
+.modal-rule-wrap {
+  display: flex; align-items: center; justify-content: center;
+  gap: 0.6rem; margin-bottom: 1.5rem;
+}
+.modal-rule-wrap::before,
+.modal-rule-wrap::after {
+  content: ''; display: block;
+  width: 50px; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201,168,76,0.5));
+}
+.modal-rule-wrap::after {
+  background: linear-gradient(90deg, rgba(201,168,76,0.5), transparent);
+}
+.modal-rule-gem {
+  font-size: 0.5rem; color: var(--gold); opacity: 0.7;
+  transform: rotate(45deg); display: inline-block;
+}
+
+.modal-letter {
+  font-family: var(--font-body);
+  font-style: italic; font-weight: 300;
+  font-size: clamp(1.05rem,2.5vw,1.2rem); line-height: 1.9;
+  color: var(--silver-bright); margin-bottom: 2rem;
+  max-width: 38ch; margin-left: auto; margin-right: auto;
+}
+
+.modal-sign {
+  font-family: var(--font-ui); font-weight: 200;
+  font-size: 0.68rem; letter-spacing: 0.3em; text-transform: lowercase;
+  color: var(--gold); opacity: 0.6; margin-bottom: 1.2rem;
+}
+
+.modal-footer-dots {
+  font-size: 0.6rem; letter-spacing: 0.5em;
+  color: var(--silver-dim); opacity: 0.4;
+}
+
+/* Close button */
+.modal-close {
+  position: absolute; top: 0.9rem; right: 0.9rem;
+  width: 30px; height: 30px; border-radius: 50%;
+  border: 1px solid rgba(201,168,76,0.2); background: none;
+  color: var(--silver-dim); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+  outline: none;
+}
+.modal-close:hover, .modal-close:focus-visible {
+  border-color: var(--gold); color: var(--gold-bright);
+  background: rgba(201,168,76,0.1);
+}
+
+/* ── 15. Progress Hint ────────────────────────── */
+.progress-hint {
+  position: fixed; bottom: 1.8rem; right: 1.8rem; z-index: 30;
+  font-family: var(--font-ui); font-weight: 200;
+  font-size: 0.6rem; letter-spacing: 0.4em; text-transform: uppercase;
+  color: var(--silver-dim); opacity: 0;
+  transition: opacity 1s ease;
+  text-align: right; pointer-events: none;
+}
+.progress-hint.visible { opacity: 0.45; }
+
+/* ── 16. Responsive ───────────────────────────── */
+@media (max-width: 600px) {
+  .modal-card { padding: 2.2rem 1.5rem 2rem; }
+  .final-star { width: 140px; height: 140px; }
+  .fs-ray-ring  { width: 120px; height: 120px; }
+  .fs-outer-corona { width: 100px; height: 100px; }
+  .fs-inner-halo { width: 65px; height: 65px; }
+}
+
+/* ── 17. Accessibility: reduced motion ────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.1ms !important;
+  }
+}
+
+/* ── 18. Focus visible ────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+  border-radius: 3px;
+}

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Celestial Letters</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Typography: Cinzel (celestial display) + Cormorant Garamond (editorial body) + Raleway (clean UI) -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@300;400;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400;1,500&family=Raleway:wght@200;300;400&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       BACKGROUND SYSTEM — layered depth
+  ════════════════════════════════════════ -->
+
+  <!-- Solid deep-space gradient -->
+  <div id="bg-base"></div>
+
+  <!-- Nebula cloud layer (CSS animated) -->
+  <div id="nebula-layer">
+    <div class="nebula n1"></div>
+    <div class="nebula n2"></div>
+    <div class="nebula n3"></div>
+    <div class="nebula n4"></div>
+    <div class="nebula n5"></div>
+  </div>
+
+  <!-- Galaxy dust fog -->
+  <div id="galaxy-fog"></div>
+
+  <!-- Three canvas starfield layers (far/mid/near parallax depths) -->
+  <canvas id="sf-far"  aria-hidden="true"></canvas>
+  <canvas id="sf-mid"  aria-hidden="true"></canvas>
+  <canvas id="sf-near" aria-hidden="true"></canvas>
+
+  <!-- Shooting star canvas (separate for compositing) -->
+  <canvas id="sf-shoot" aria-hidden="true"></canvas>
+
+  <!-- ═══════════════════════════════════════
+       CONSTELLATION SVG
+       Lines connecting stars — drawn by JS
+  ════════════════════════════════════════ -->
+  <svg id="constellation-svg" aria-hidden="true"></svg>
+
+  <!-- ═══════════════════════════════════════
+       PARALLAX WORLD — shifts with cursor
+  ════════════════════════════════════════ -->
+  <div id="parallax-world">
+    <!-- Floating dust motes -->
+    <div id="mote-layer" aria-hidden="true"></div>
+    <!-- Clickable memory stars -->
+    <div id="star-layer" role="main" aria-label="Memory stars"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       HERO LANDING TEXT
+  ════════════════════════════════════════ -->
+  <section id="hero" aria-label="Welcome message">
+    <div class="hero-inner">
+      <div class="hero-eyebrow-row">
+        <span class="hero-rule"></span>
+        <p class="hero-eyebrow">For you, Mumma</p>
+        <span class="hero-rule"></span>
+      </div>
+      <h1 class="hero-title">
+        <span class="ht-celestial">Celestial</span>
+        <em class="ht-letters">Letters</em>
+      </h1>
+      <p class="hero-sub">Every star holds a memory.<br/>Every memory holds a letter.</p>
+      <p class="hero-cta">
+        <span class="cta-gem">✦</span>
+        Click the stars
+        <span class="cta-gem">✦</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       FINAL GOLDEN STAR
+       Hidden until all memories revealed
+  ════════════════════════════════════════ -->
+  <button id="final-star" class="final-star" aria-label="Open final letter" style="display:none" tabindex="0">
+    <div class="fs-ray-ring" aria-hidden="true"></div>
+    <div class="fs-outer-corona" aria-hidden="true"></div>
+    <div class="fs-inner-halo" aria-hidden="true"></div>
+    <div class="fs-core" aria-hidden="true">
+      <!-- 8-pointed star shape -->
+      <svg width="52" height="52" viewBox="0 0 52 52" fill="none" aria-hidden="true">
+        <path d="M26 2L29.1 18.9L44 13L33.6 25.5L48 30.5L32.6 31.7L36 47L26 36L16 47L19.4 31.7L4 30.5L18.4 25.5L8 13L22.9 18.9Z"
+              fill="url(#fg)" />
+        <defs>
+          <radialGradient id="fg" cx="40%" cy="30%" r="70%">
+            <stop offset="0%"   stop-color="#fffbe0"/>
+            <stop offset="35%"  stop-color="#f7d060"/>
+            <stop offset="100%" stop-color="#a86010"/>
+          </radialGradient>
+        </defs>
+      </svg>
+    </div>
+    <p class="fs-label">A final letter awaits</p>
+  </button>
+
+  <!-- ═══════════════════════════════════════
+       LETTER MODAL
+  ════════════════════════════════════════ -->
+  <div id="modal-overlay" class="modal-overlay" role="dialog" aria-modal="true"
+       aria-labelledby="modal-title" style="display:none">
+
+    <!-- Floating particle burst behind card -->
+    <div class="modal-particles" id="modal-particles" aria-hidden="true"></div>
+
+    <div class="modal-card" id="modal-card">
+
+      <!-- Corner accents -->
+      <span class="corner-tl" aria-hidden="true"></span>
+      <span class="corner-tr" aria-hidden="true"></span>
+      <span class="corner-bl" aria-hidden="true"></span>
+      <span class="corner-br" aria-hidden="true"></span>
+
+      <button class="modal-close" id="modal-close" aria-label="Close letter">
+        <svg width="11" height="11" viewBox="0 0 11 11" fill="none" aria-hidden="true">
+          <line x1="1" y1="1" x2="10" y2="10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="10" y1="1" x2="1"  y2="10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <!-- Ornamental header SVG -->
+      <div class="modal-ornament" aria-hidden="true">
+        <svg width="220" height="22" viewBox="0 0 220 22" fill="none">
+          <line x1="0" y1="11" x2="88" y2="11" stroke="url(#lg1)" stroke-width="0.6"/>
+          <circle cx="97" cy="11" r="1.5" fill="#c9a84c" opacity="0.6"/>
+          <polygon points="110,3 112.8,9.5 120,9.5 114.3,13.8 116.5,20.5 110,16.6 103.5,20.5 105.7,13.8 100,9.5 107.2,9.5"
+                   fill="#c9a84c" opacity="0.9"/>
+          <circle cx="123" cy="11" r="1.5" fill="#c9a84c" opacity="0.6"/>
+          <line x1="132" y1="11" x2="220" y2="11" stroke="url(#lg2)" stroke-width="0.6"/>
+          <defs>
+            <linearGradient id="lg1" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%"   stop-color="#c9a84c" stop-opacity="0"/>
+              <stop offset="100%" stop-color="#c9a84c" stop-opacity="0.9"/>
+            </linearGradient>
+            <linearGradient id="lg2" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%"   stop-color="#c9a84c" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="#c9a84c" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <p class="modal-era"  id="modal-era">Era</p>
+      <h2 class="modal-title" id="modal-title">Title</h2>
+
+      <div class="modal-rule-wrap" aria-hidden="true">
+        <span class="modal-rule-gem">◆</span>
+      </div>
+
+      <p class="modal-letter" id="modal-letter">Letter.</p>
+
+      <p class="modal-sign" aria-hidden="true">— with all my love</p>
+
+      <div class="modal-footer-dots" aria-hidden="true">· · ·</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       PROGRESS COUNTER (subtle, bottom-right)
+  ════════════════════════════════════════ -->
+  <div id="progress-hint" class="progress-hint" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
